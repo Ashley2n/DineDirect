@@ -1,124 +1,97 @@
-# Next.js SaaS Starter
+# DineDirect
 
-This is a starter template for building a SaaS application using **Next.js** with support for authentication, Stripe integration for payments, and a dashboard for logged-in users.
+A full-stack food ordering platform where customers can browse a restaurant's menu and check out with Stripe, and admins can manage the menu through a dedicated dashboard.
 
-**Demo: [https://next-saas-start.vercel.app/](https://next-saas-start.vercel.app/)**
+**Live app:** [food-as-a-service.vercel.app](https://food-as-a-service.vercel.app)
+**Repo:** [github.com/Ashley2n/DineDirect](https://github.com/Ashley2n/DineDirect)
+
+<!-- Add a screenshot or short GIF here of the ordering flow and/or the admin dashboard — this is the single highest-value addition you can make to this README. -->
+<!-- ![DineDirect screenshot](./public/screenshot.png) -->
+
+---
+
+## Overview
+
+DineDirect was built by a 6-person team [add team/project name if there is one, e.g. "as part of Field Projects, Summer 2025"] as a full-stack ordering system: customers browse a live menu and pay through Stripe, while restaurant staff manage menu items from an authenticated admin dashboard backed by PostgreSQL.
+
+## My Role
+
+<!-- Be specific here — this is what a recruiter actually wants to know on a team project. -->
+- Collaborated on the Stripe payment integration
+- Collaborated on the Postgres/Drizzle-backed admin dashboard
+- Implemented CRUD menu management (create, edit, delete, and toggle menu item availability) using Next.js and shadcn/ui components
 
 ## Features
 
-- Marketing landing page (`/`) with animated Terminal element
-- Pricing page (`/pricing`) which connects to Stripe Checkout
-- Dashboard pages with CRUD operations on users/teams
-- Basic RBAC with Owner and Member roles
-- Subscription management with Stripe Customer Portal
-- Email/password authentication with JWTs stored to cookies
-- Global middleware to protect logged-in routes
-- Local middleware to protect Server Actions or validate Zod schemas
-- Activity logging system for any user events
+- **Customer-facing menu & checkout** — browse available menu items and complete purchases through Stripe
+- **Admin dashboard** — authenticated menu management with full CRUD (create, read, update, delete) on menu items
+- **Persistent data layer** — PostgreSQL via Drizzle ORM
+- **Component-driven UI** — built with shadcn/ui on top of Next.js
 
 ## Tech Stack
 
-- **Framework**: [Next.js](https://nextjs.org/)
-- **Database**: [Postgres](https://www.postgresql.org/)
-- **ORM**: [Drizzle](https://orm.drizzle.team/)
-- **Payments**: [Stripe](https://stripe.com/)
-- **UI Library**: [shadcn/ui](https://ui.shadcn.com/)
+| Layer | Tech |
+|---|---|
+| Framework | Next.js (TypeScript) |
+| Database | PostgreSQL |
+| ORM | Drizzle |
+| Payments | Stripe |
+| UI Components | shadcn/ui |
+
+<!-- Optional: if the uml_designs/ folder has real planning diagrams, pull one in here under an "## Architecture" section — showing the data model or request flow is strong signal for a team project like this one. -->
+
+---
 
 ## Getting Started
 
+### Prerequisites
+- Node.js
+- pnpm
+- PostgreSQL (or Docker, via the included `docker-compose.yml`)
+- A [Stripe](https://stripe.com) account for payment testing
+
+### Installation
+
 ```bash
-git clone https://github.com/nextjs/saas-starter
-cd saas-starter
+git clone https://github.com/Ashley2n/DineDirect.git
+cd DineDirect
 pnpm install
 ```
 
-## Running Locally
+### Environment Variables
 
-[Install](https://docs.stripe.com/stripe-cli) and log in to your Stripe account:
+Copy `.env.example` to `.env` and fill in your own values (database connection string, Stripe keys, auth secret, etc.). Do not commit real secrets.
 
 ```bash
-stripe login
+cp .env.example .env
 ```
 
-Use the included setup script to create your `.env` file:
+### Database Setup
 
 ```bash
 pnpm db:setup
 ```
 
-Run the database migrations and seed the database with a default user and team:
+This runs migrations and seeds the database. <!-- If seeding creates any login accounts, list the seeded email only — never a real or shared password in a public README. -->
 
-```bash
-pnpm db:migrate
-pnpm db:seed
-```
-
-This will create the following user and team:
-
-- User: `test@test.com`
-- Password: `admin123`
-
-You can also create new users through the `/sign-up` route.
-
-Finally, run the Next.js development server:
+### Running Locally
 
 ```bash
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the app in action.
+The app will be available at `http://localhost:3000`.
 
-You can listen for Stripe webhooks locally through their CLI to handle subscription change events:
+### Testing Payments
 
-```bash
-stripe listen --forward-to localhost:3000/api/stripe/webhook
-```
+Use Stripe's [published test card numbers](https://docs.stripe.com/testing) (e.g. `4242 4242 4242 4242`, any future expiration, any 3-digit CVC) to test the checkout flow without processing a real charge.
 
-## Testing Payments
+---
 
-To test Stripe payments, use the following test card details:
+## Deployment
 
-- Card Number: `4242 4242 4242 4242`
-- Expiration: Any future date
-- CVC: Any 3-digit number
+Deployed on [Vercel](https://vercel.com). Configure the same environment variables from `.env.example` in your Vercel project settings, plus a live Stripe webhook endpoint if you're testing payment confirmation end-to-end.
 
-## Going to Production
+## License
 
-When you're ready to deploy your SaaS application to production, follow these steps:
-
-### Set up a production Stripe webhook
-
-1. Go to the Stripe Dashboard and create a new webhook for your production environment.
-2. Set the endpoint URL to your production API route (e.g., `https://yourdomain.com/api/stripe/webhook`).
-3. Select the events you want to listen for (e.g., `checkout.session.completed`, `customer.subscription.updated`).
-
-### Deploy to Vercel
-
-1. Push your code to a GitHub repository.
-2. Connect your repository to [Vercel](https://vercel.com/) and deploy it.
-3. Follow the Vercel deployment process, which will guide you through setting up your project.
-
-### Add environment variables
-
-In your Vercel project settings (or during deployment), add all the necessary environment variables. Make sure to update the values for the production environment, including:
-
-1. `BASE_URL`: Set this to your production domain.
-2. `STRIPE_SECRET_KEY`: Use your Stripe secret key for the production environment.
-3. `STRIPE_WEBHOOK_SECRET`: Use the webhook secret from the production webhook you created in step 1.
-4. `POSTGRES_URL`: Set this to your production database URL.
-5. `AUTH_SECRET`: Set this to a random string. `openssl rand -base64 32` will generate one.
-6. `STRIPE_PUBLIC_KEY`: Use your Stripe public key for the production environment.
-
-### Changing and Viewing the Database
-To learn how to view and change the database 
-Link - https://indianhills0.sharepoint.com/:u:/r/sites/FieldProjects/SitePages/How-to-Change-and-View-Database.aspx?csf=1&web=1&e=oSViCo
-
-## Other Templates
-
-While this template is intentionally minimal and to be used as a learning resource, there are other paid versions in the community which are more full-featured:
-
-- https://achromatic.dev
-- https://shipfa.st
-- https://makerkit.dev
-- https://zerotoshipped.com
-- https://turbostarter.dev
+See [LICENSE](./LICENSE).
