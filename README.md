@@ -12,7 +12,7 @@ A full-stack food ordering platform where customers can browse a restaurant's me
 
 ## Overview
 
-DineDirect was built by a 6-person team [add team/project name if there is one, e.g. "as part of Field Projects, Summer 2025"] as a full-stack ordering system: customers browse a live menu and pay through Stripe, while restaurant staff manage menu items from an authenticated admin dashboard backed by PostgreSQL.
+DineDirect was built by a 6-person team as part of Field Projects, Summer 2025" as a full-stack ordering system: customers browse a live menu and pay through Stripe, while restaurant staff manage menu items from an authenticated admin dashboard backed by PostgreSQL.
 
 ## My Role
 
